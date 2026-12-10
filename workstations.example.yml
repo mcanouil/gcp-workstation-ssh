@@ -1,0 +1,29 @@
+# Copyright (c) 2026 Mickaël Canouil
+# Author: Mickaël Canouil <pro@mickael.canouil.dev> (https://mickael.canouil.fr)
+# Licensed under the MIT Licence. See the LICENSE file.
+
+# Example of a workstations file.
+# Copy this file to workstations.yml, replace the values, and run install.ps1.
+
+# Values that every workstation uses, unless the workstation sets its own value.
+defaults:
+  project: my-project
+  region: europe-west1
+  cluster: my-cluster
+  user: user        # Login name on the workstation.
+  base_port: 2221   # Local port of the first workstation. The next ones use the next ports.
+
+workstations:
+  # name: SSH host name. You type "ssh <name>" or pick it in VS Code.
+  # workstation: Name of the workstation in Google Cloud Workstations.
+  # config: Name of the workstation configuration in Google Cloud Workstations.
+  # Optional for each workstation: project, region, cluster, user, port.
+  # Set port yourself if you change the order of this list and want to keep the old ports.
+  - name: ws-one
+    workstation: my-workstation-one
+    config: my-config-one
+  - name: ws-two
+    workstation: my-workstation-two
+    config: my-config-two
+    project: other-project
+    port: 3000
